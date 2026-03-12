@@ -1,59 +1,70 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mini Reseau Social (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Mini application Laravel type reseau social.
 
-## About Laravel
+## Fonctionnalites
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Authentification: inscription, connexion, deconnexion
+- Posts: creer, afficher, modifier, supprimer (uniquement ses propres posts)
+- Likes: liker / retirer le like sur un post
+- UX: actions en AJAX (like, suppression, ajout) avec fallback sans JS
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Securite (exercice)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Routes protegees par un middleware personnalise (pas le middleware Laravel "auth")
+- Update/Delete securises via Policy (un utilisateur ne peut modifier/supprimer que ses posts)
 
-## Learning Laravel
+## Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Laravel 12
+- PHP >= 8.2
+- SQLite (par defaut)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-## Laravel Sponsors
+1. Installer dependances PHP:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   - `composer install`
 
-### Premium Partners
+2. Creer le fichier d'environnement:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   - `copy .env.example .env`
+   - `php artisan key:generate`
 
-## Contributing
+3. Base de donnees:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   - `php artisan migrate`
 
-## Code of Conduct
+## Lancer le projet
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Serveur:
 
-## Security Vulnerabilities
+  - `php artisan serve`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Assets (Vite)
 
-## License
+Le projet fonctionne meme si `public/build/manifest.json` n'existe pas (fallback CSS). Pour activer Tailwind/Vite:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Dev:
+  - `npm.cmd install`
+  - `npm.cmd run dev`
+
+- Build:
+  - `npm.cmd install`
+  - `npm.cmd run build`
+
+Note: sur certains Windows, `npm` peut etre bloque par PowerShell policy. Utilisez `npm.cmd`.
+
+## Tests
+
+- `php artisan test`
+
+## Routes
+
+- `GET /register`, `POST /register`
+- `GET /login`, `POST /login`
+- `POST /logout`
+- `GET /posts`, `POST /posts`
+- `GET /posts/{post}/edit`, `PUT /posts/{post}`
+- `DELETE /posts/{post}`
+- `POST /posts/{post}/like`
