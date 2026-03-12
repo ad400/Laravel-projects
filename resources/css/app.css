@@ -1,0 +1,251 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    html, body { height: 100%; }
+    body {
+        background: linear-gradient(to right, #4a0072, rgb(219, 142, 115));
+    }
+}
+
+@layer components {
+    .auth-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 24px;
+        color: white;
+    }
+
+    .auth-card {
+        background: rgba(0, 0, 0, 0.3);
+        box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5);
+        width: 350px;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+
+    .auth-card:hover {
+        transform: scale(0.98);
+        cursor: pointer;
+    }
+
+    .auth-card input {
+        width: 90%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 25px;
+        border: none;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        text-align: center;
+        outline: none;
+    }
+
+    .auth-card input::placeholder {
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .auth-card button {
+        font-size: 16px;
+        font-weight: bold;
+        background-color: purple;
+        width: 160px;
+        height: 42px;
+        border-radius: 500px 1000px;
+        color: white;
+        cursor: pointer;
+        border: rgb(141, 111, 164) solid;
+        border-style: outset;
+        margin-top: 16px;
+        transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .auth-card button:hover {
+        background-color: rgb(152, 105, 188);
+        transform: scale(1.05);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+    }
+
+    .auth-subtle {
+        opacity: 0.9;
+        font-size: 0.875rem;
+    }
+}
+@layer base {
+    body {
+        color: rgba(255, 255, 255, 0.95);
+    }
+}
+
+@layer components {
+    .container {
+        max-width: 56rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 18px 16px;
+    }
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .site-main {
+        padding-top: 18px;
+        padding-bottom: 24px;
+    }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+    }
+
+    .brand {
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        text-decoration: none;
+    }
+
+    .nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .glass {
+        background: rgba(0, 0, 0, 0.30);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 14px;
+        box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(8px);
+    }
+
+    .glass-strong {
+        border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .glass-card {
+        padding: 16px;
+    }
+
+    .muted {
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+    .muted-2 {
+        color: rgba(255, 255, 255, 0.60);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.10);
+        color: rgba(255, 255, 255, 0.95);
+        text-decoration: none;
+        transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-sm {
+        padding: 7px 12px;
+        font-size: 0.875rem;
+    }
+
+    .btn-primary {
+        background: rgba(122, 0, 214, 0.75);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+        background: rgba(159, 90, 223, 0.80);
+    }
+
+    .btn-outline {
+        background: transparent;
+    }
+
+    .btn-danger {
+        background: rgba(220, 38, 38, 0.70);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-danger:hover {
+        background: rgba(220, 38, 38, 0.85);
+    }
+
+    .alert {
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(0, 0, 0, 0.25);
+    }
+
+    .alert-success {
+        border-color: rgba(16, 185, 129, 0.55);
+        background: rgba(16, 185, 129, 0.18);
+    }
+
+    .alert-error {
+        border-color: rgba(220, 38, 38, 0.55);
+        background: rgba(220, 38, 38, 0.18);
+    }
+
+    @media (max-width: 620px) {
+        .header-inner {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nav {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+}
+
+@layer base {
+    input, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.18);
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    textarea {
+        border-radius: 14px;
+    }
+
+    input:focus, textarea:focus {
+        outline: 2px solid rgba(255, 255, 255, 0.25);
+        outline-offset: 2px;
+    }
+}
