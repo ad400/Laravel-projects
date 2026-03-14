@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Posts', 'bodyClass' => 'site'])
+﻿@extends('layouts.app', ['title' => 'Posts', 'bodyClass' => 'site'])
 
 @section('content')
     <section class="glass glass-card mb-6">
@@ -40,6 +40,24 @@
                     </button>
                     <span class="text-sm muted">{{ $post->liked_by_users_count }} like(s)</span>
                 </form>
+
+                <div class="mt-4">
+                    <h2 class="mb-3 text-lg font-semibold">Commentaires ({{ $post->comments_count }})</h2>
+
+                    <form method="POST" action="{{ route('posts.comments.store', $post) }}" class="space-y-3">
+                        @csrf
+                        <textarea name="content" rows="3" maxlength="500" required placeholder="Ajouter un commentaire..."></textarea>
+                        <button type="submit" class="btn btn-primary btn-sm">Commenter</button>
+                    </form>
+
+                    <div class="mt-4 space-y-3">
+                        @forelse ($post->commentTree() as $comment)
+                            @include('posts._comment', ['comment' => $comment, 'post' => $post, 'depth' => 0])
+                        @empty
+                            <p class="muted">Aucun commentaire pour le moment.</p>
+                        @endforelse
+                    </div>
+                </div>
             </article>
         @empty
             <p class="glass glass-card">Aucun post pour le moment.</p>

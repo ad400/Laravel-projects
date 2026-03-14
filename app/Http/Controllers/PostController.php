@@ -11,8 +11,8 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::query()
-            ->with('user')
-            ->withCount('likedByUsers')
+            ->with(['user', 'comments.user'])
+            ->withCount(['likedByUsers', 'comments'])
             ->latest()
             ->get();
 
