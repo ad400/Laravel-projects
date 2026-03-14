@@ -59,18 +59,20 @@ class ExampleTest extends TestCase
 
         $this->actingAs($user);
 
-        $this->postJson(route('posts.like', $post))
-            ->assertOk()
-            ->assertJson([
-                'liked' => true,
-                'likes_count' => 1,
-            ]);
+        $this->post(route('posts.like', $post))
+            ->assertRedirect(route('posts.index'));
 
-        $this->postJson(route('posts.like', $post))
-            ->assertOk()
-            ->assertJson([
-                'liked' => false,
-                'likes_count' => 0,
-            ]);
+        $this->assertDatabaseHas('post_user_likes', [
+            'post_id' => $post->id,
+            'user_id' => $user->id,
+        ]);
+
+        $this->post(route('posts.like', $post))
+            ->assertRedirect(route('posts.index'));
+
+        $this->assertDatabaseMissing('post_user_likes', [
+            'post_id' => $post->id,
+            'user_id' => $user->id,
+        ]);
     }
 }

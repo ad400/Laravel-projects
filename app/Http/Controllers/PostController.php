@@ -30,26 +30,7 @@ class PostController extends Controller
             'content' => ['required', 'string', 'max:1000'],
         ]);
 
-        $post = Auth::user()->posts()->create($validated);
-        $post->load('user')->loadCount('likedByUsers');
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'message' => 'Post ajoute.',
-                'post' => [
-                    'id' => $post->id,
-                    'content' => $post->content,
-                    'author' => $post->user->name,
-                    'created_at' => $post->created_at->diffForHumans(),
-                    'likes_count' => $post->liked_by_users_count,
-                    'can_manage' => true,
-                    'liked' => false,
-                    'edit_url' => route('posts.edit', $post),
-                    'delete_url' => route('posts.destroy', $post),
-                    'like_url' => route('posts.like', $post),
-                ],
-            ], 201);
-        }
+        Auth::user()->posts()->create($validated);
 
         return redirect()->route('posts.index')->with('success', 'Post ajoute.');
     }
@@ -74,40 +55,25 @@ class PostController extends Controller
         return redirect()->route('posts.index')->with('success', 'Post mis a jour.');
     }
 
-    public function destroy(Request $request, Post $post)
+    public function destroy(Post $post)
     {
         $this->authorize('delete', $post);
         $post->delete();
 
-        if ($request->expectsJson()) {
-            return response()->json(['message' => 'Post supprime.']);
-        }
-
         return redirect()->route('posts.index')->with('success', 'Post supprime.');
     }
 
-    public function toggleLike(Request $request, Post $post)
+    public function toggleLike(Post $post)
     {
         $user = Auth::user();
         $alreadyLiked = $post->likedByUsers()->where('user_id', $user->id)->exists();
 
         if ($alreadyLiked) {
             $post->likedByUsers()->detach($user->id);
-        } else {
-            $post->likedByUsers()->attach($user->id);
+            return redirect()->route('posts.index')->with('success', 'Like retire.');
         }
 
-        $likesCount = $post->likedByUsers()->count();
-        $liked = ! $alreadyLiked;
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'liked' => $liked,
-                'likes_count' => $likesCount,
-                'message' => $liked ? 'Like ajoute.' : 'Like retire.',
-            ]);
-        }
-
-        return back()->with('success', $liked ? 'Like ajoute.' : 'Like retire.');
+        $post->likedByUsers()->attach($user->id);
+        return redirect()->route('posts.index')->with('success', 'Like ajoute.');
     }
 }
