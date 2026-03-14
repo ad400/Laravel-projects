@@ -10,9 +10,8 @@ use Symfony\Component\HttpFoundation\Response;
 class CustomAuthenticate
 {
     /**
-     * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * Simple custom authentication middleware.
+     * Required by the exercise (do not use Laravel built-in auth middleware).
      */
     public function handle(Request $request, Closure $next): Response
     {
